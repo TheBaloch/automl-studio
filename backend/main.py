@@ -6,6 +6,7 @@
 # API docs:      http://localhost:8000/docs
 
 import asyncio
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, Request, UploadFile
@@ -21,6 +22,9 @@ from predicting import predict_one
 from profiling import profile_dataset
 from report import build_report_html
 from training import run_training, training_lock
+
+# Makes explanation requests take turns (see explain() below).
+explain_lock = threading.Lock()
 
 
 # ---------- Startup: cleanup of old files ----------
@@ -158,14 +162,18 @@ def get_run(run_id: str):
 
 @app.post("/api/explain/{run_id}")
 def explain(run_id: str, refresh: bool = False):
-    results = storage.load_results(run_id)
-    # Reuse a saved explanation so we don't spend the free AI quota twice.
-    if results.get("explanation") and not refresh:
-        return results["explanation"]
-    explanation = explain_results(results)
-    results["explanation"] = explanation
-    storage.save_results(run_id, results)
-    return explanation
+    # One explanation at a time: if the page asks twice at once (React does this in
+    # development), the second request waits, then reuses the first one's answer
+    # instead of calling Gemini again and writing the same file at the same time.
+    with explain_lock:
+        results = storage.load_results(run_id)
+        # Reuse a saved explanation so we don't spend the free AI quota twice.
+        if results.get("explanation") and not refresh:
+            return results["explanation"]
+        explanation = explain_results(results)
+        results["explanation"] = explanation
+        storage.save_results(run_id, results)
+        return explanation
 
 
 @app.post("/api/ask/{run_id}")

@@ -11,6 +11,7 @@
 import csv
 import io
 import json
+import os
 import shutil
 import time
 import uuid
@@ -207,9 +208,16 @@ def save_run(run_id, pipeline, results):
 
 
 def save_results(run_id, results):
+    """Write results.json ATOMICALLY: write a temporary file, then swap it in.
+
+    If two requests save at the same moment, each swap is all-or-nothing, so the
+    file is never a mix of two half-written versions (which breaks JSON reading).
+    """
     folder = run_folder(run_id)
-    with open(folder / "results.json", "w", encoding="utf-8") as f:
+    temp_path = folder / f"results.{uuid.uuid4().hex}.tmp"
+    with open(temp_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
+    os.replace(temp_path, folder / "results.json")
 
 
 def load_results(run_id):
