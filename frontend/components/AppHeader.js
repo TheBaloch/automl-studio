@@ -1,9 +1,15 @@
 "use client";
 // AppHeader.js
 // The brand band at the top of the page: name, one-line pitch, the four things
-// the app does, and the header graphic. "Start over" appears once data is loaded.
+// the app does, and the header graphic. "Home" goes back to the landing page;
+// "Start over" appears once data is loaded.
 
-import { ArrowPathIcon, ChevronRightIcon, CpuChipIcon } from "@heroicons/react/24/outline";
+import {
+  ArrowPathIcon,
+  ChevronRightIcon,
+  CpuChipIcon,
+  HomeIcon,
+} from "@heroicons/react/24/outline";
 import { Button } from "@astryxdesign/core/Button";
 import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
@@ -14,7 +20,13 @@ import { VStack } from "@astryxdesign/core/VStack";
 import HeroGraphic from "./HeroGraphic";
 import IconTile from "./IconTile";
 
-const PIPELINE = ["Upload a CSV", "Auto-clean", "Train 6 models", "Explain with AI", "Predict"];
+const PIPELINE = [
+  "Upload a CSV",
+  "Auto-clean",
+  "Train 6 models",
+  "Explain with AI",
+  "Predict",
+];
 
 export default function AppHeader({ onStartOver }) {
   return (
@@ -33,7 +45,8 @@ export default function AppHeader({ onStartOver }) {
           </Heading>
         </HStack>
         <Text type="large" color="secondary" textWrap="pretty">
-          Turn a spreadsheet into a trained, explained prediction model in a few clicks. No code needed.
+          Turn a spreadsheet into a trained, explained prediction model in a few
+          clicks. No code needed.
         </Text>
         <HStack gap={1.5} vAlign="center" wrap="wrap">
           {PIPELINE.map((step, index) => (
@@ -41,15 +54,30 @@ export default function AppHeader({ onStartOver }) {
               <Text weight="semibold" color="accent">
                 {step}
               </Text>
-              {index < PIPELINE.length - 1 && <Icon icon={ChevronRightIcon} size="sm" color="accent" />}
+              {index < PIPELINE.length - 1 && (
+                <Icon icon={ChevronRightIcon} size="sm" color="accent" />
+              )}
             </HStack>
           ))}
         </HStack>
-        {onStartOver && (
-          <HStack>
-            <Button label="Start over" variant="secondary" size="sm" icon={<Icon icon={ArrowPathIcon} />} onClick={onStartOver} />
-          </HStack>
-        )}
+        <HStack gap={2} wrap="wrap">
+          <Button
+            label="Home"
+            variant="ghost"
+            size="sm"
+            icon={<Icon icon={HomeIcon} />}
+            href="/"
+          />
+          {onStartOver && (
+            <Button
+              label="Start over"
+              variant="secondary"
+              size="sm"
+              icon={<Icon icon={ArrowPathIcon} />}
+              onClick={onStartOver}
+            />
+          )}
+        </HStack>
       </VStack>
       <HStack className="hidden md:flex shrink-0">
         <HeroGraphic />

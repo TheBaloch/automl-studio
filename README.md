@@ -62,7 +62,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000 for the homepage, then click **Open the studio** (or go straight to http://localhost:3000/studio).
 
 ### Tests
 
@@ -99,8 +99,9 @@ automl-studio/
 ├── frontend/                   Next.js (JavaScript)
 │   ├── app/layout.js           page shell, global CSS
 │   ├── app/providers.js        Astryx theme
-│   ├── app/page.js             the one page: remembers the current step and the data
-│   ├── components/             one file per screen section
+│   ├── app/page.js             the homepage (/): what the app is, how it is built and deployed
+│   ├── app/studio/page.js      the app itself (/studio): remembers the current step and the data
+│   ├── components/             one file per screen section (components/home/ = homepage sections)
 │   ├── lib/api.js              ALL calls to the backend
 │   └── next.config.mjs         forwards /api to FastAPI in development
 ├── .env.example
@@ -125,7 +126,7 @@ This section follows one complete journey through the code, from button click to
    - It then checks the limits.
    - `save_dataset()` writes `data/datasets/<uuid>.csv` and returns the new `dataset_id`.
 6. **`backend/profiling.py`**: `profile_dataset()` builds a small summary: types, missing values, stats, histogram bins, top values and 10 preview rows. Each column's type comes from **`column_rules.py`**.
-7. The JSON goes back through Next.js to the browser. **`app/page.js`** `handleDatasetLoaded()` stores it as `profile` and moves to step 1.
+7. The JSON goes back through Next.js to the browser. **`app/studio/page.js`** `handleDatasetLoaded()` stores it as `profile` and moves to step 1.
 8. **`components/DataOverview.js`** and **`components/TargetPicker.js`** render from `profile`. Nothing more is fetched.
 
 ### B. Training: the user clicks "Train models"
@@ -145,7 +146,7 @@ This section follows one complete journey through the code, from button click to
    - `compute_feature_importance()` (**`importance.py`**) runs permutation importance on the best Pipeline (up to 2,000 rows, 5 repeats). This gives one bar per original column.
    - It builds the form fields, the confusion matrix or scatter data, and the `results` dict.
 4. **`storage.py`**: `save_run()` writes `data/runs/<run_id>/model.pkl`, a bundle with the Pipeline, class names and columns. It also writes `results.json`.
-5. **`page.js`**: `handleTrained()` stores `results` and shows step 2. **`ResultsSummary.js`**, **`Leaderboard.js`**, **`FeatureImportanceChart.js`** and **`ModelCheckChart.js`** draw from `results`.
+5. **`studio/page.js`**: `handleTrained()` stores `results` and shows step 2. **`ResultsSummary.js`**, **`Leaderboard.js`**, **`FeatureImportanceChart.js`** and **`ModelCheckChart.js`** draw from `results`.
 
 ### C. Explanation: AiExplanation appears
 
