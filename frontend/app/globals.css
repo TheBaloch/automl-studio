@@ -1,0 +1,19 @@
+/* globals.css
+   Astryx + Tailwind setup, copied from the "Next.js + Tailwind" quick start in
+   the @astryxdesign/core README. The ORDER matters: it decides which styles win
+   (reset -> Tailwind base -> Astryx components -> Astryx theme -> Tailwind utilities). */
+
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import '@astryxdesign/theme-neutral/fonts.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+@import '@astryxdesign/core/tailwind-theme.css';
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Tailwind only scans files it can see; point it at our components. */
+@source "../components";
+@source "../app";

@@ -1,0 +1,22 @@
+# Secrets: never commit the real .env
+.env
+backend/.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Temporary uploaded files and trained models (deleted after 24 h anyway)
+backend/data/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/.env*.local
+
+# Editors / OS
+.vscode/
+.DS_Store
+Thumbs.db
