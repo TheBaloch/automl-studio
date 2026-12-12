@@ -15,6 +15,31 @@
 @import '@astryxdesign/core/tailwind-theme.css';
 @import 'tailwindcss/utilities.css' layer(utilities);
 
+/* "Daytime" sky behind the glass cards: warm sunlight top-right, clear sky
+   top-left, a fresh green glow at the bottom, over a white-to-pale-blue wash.
+   It stays still while the page scrolls, so the glass has something to blur. */
+@layer base {
+  body {
+    background:
+      radial-gradient(1100px 620px at 88% -8%, rgba(255, 207, 140, 0.5), transparent 62%),
+      radial-gradient(950px 650px at -8% 6%, rgba(125, 200, 255, 0.45), transparent 60%),
+      radial-gradient(900px 700px at 55% 112%, rgba(150, 235, 200, 0.35), transparent 62%),
+      linear-gradient(180deg, #edf5ff 0%, #f7fbff 45%, #ffffff 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+/* Glass panels that are not Astryx Cards (the header band). Same recipe as the
+   card glass in themes/studio/studioTheme.js. */
+@layer components {
+  .glass-panel {
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 16px 40px -18px rgba(37, 99, 235, 0.28), 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+}
+
 /* Header graphic: the model bars grow once when the page opens (the page's
    one motion moment). Exponential ease-out; skipped for reduced-motion users. */
 @layer components {

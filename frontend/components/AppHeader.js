@@ -23,7 +23,7 @@ export default function AppHeader({ onStartOver }) {
       padding={6}
       hAlign="between"
       vAlign="center"
-      className="rounded-lg bg-accent-muted overflow-hidden"
+      className="rounded-lg bg-accent-muted glass-panel overflow-hidden"
     >
       <VStack gap={4} className="min-w-0">
         <HStack gap={3} vAlign="center">
