@@ -1,0 +1,11 @@
+# .dockerignore (frontend)
+# Files Docker must NOT copy into the image.
+
+# Installed packages and old builds: the image makes its own, for Linux.
+node_modules/
+.next/
+
+# Local secrets and notes for AI tools.
+.env*
+AGENTS.md
+GEMINI.md

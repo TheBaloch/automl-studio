@@ -1,0 +1,47 @@
+# docker-compose.yml
+# Describes the whole app as three containers ("services") and starts them
+# together with one command:   docker compose up -d --build
+#
+#   internet -> nginx (port 80) -> frontend (3000)  or  backend (8000)
+#
+# Only nginx publishes a port to the outside world. frontend and backend are
+# reachable only on Docker's private network, by their service names.
+
+services:
+  backend:
+    build: ./backend             # use backend/Dockerfile
+    env_file: .env               # GEMINI_API_KEY etc., read when the container starts
+    volumes:
+      - app-data:/app/data       # uploads and models survive container rebuilds
+    restart: unless-stopped      # come back after a crash or a server reboot
+    healthcheck:
+      # Ask the API if it's alive. The slim image has no curl, so use Python.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  frontend:
+    build: ./frontend            # use frontend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  nginx:
+    image: nginx:stable-alpine   # ready-made image, nothing to build
+    ports:
+      - "80:80"                  # server port 80 -> container port 80
+    volumes:
+      # Our config replaces Nginx's default site (":ro" = read-only).
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # Shared with certbot later, for the Let's Encrypt check.
+      - ./certbot/www:/var/www/certbot:ro
+    restart: unless-stopped
+    depends_on:
+      - frontend
+      - backend
+
+# Named volume: Docker stores it on the server's disk and keeps it between rebuilds.
+volumes:
+  app-data:

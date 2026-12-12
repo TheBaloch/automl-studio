@@ -1,0 +1,18 @@
+# .dockerignore (backend)
+# Files Docker must NOT copy into the image with "COPY . .".
+
+# The Windows virtual environment: Linux can't use it, and the image installs its own libraries.
+.venv/
+
+# Python's compiled cache files.
+__pycache__/
+*.pyc
+
+# Uploaded data and trained models: they belong in a volume, not baked into the image.
+data/
+
+# Secrets: the API key is passed in when the container starts, never stored in the image.
+.env
+
+# Test script: not needed to run the server.
+smoke_test.py
