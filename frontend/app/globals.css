@@ -10,9 +10,36 @@
 @import 'tailwindcss/preflight.css' layer(base);
 @import '@astryxdesign/core/reset.css';
 @import '@astryxdesign/core/astryx.css';
-@import '@astryxdesign/theme-neutral/theme.css';
+/* Our brand theme (themes/studio), built from the neutral theme. It replaces theme-neutral/theme.css. */
+@import '../themes/studio/studio.css';
 @import '@astryxdesign/core/tailwind-theme.css';
 @import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Header graphic: the model bars grow once when the page opens (the page's
+   one motion moment). Exponential ease-out; skipped for reduced-motion users. */
+@layer components {
+  .hero-bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: hero-grow 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-dot {
+    animation: hero-pop 500ms cubic-bezier(0.16, 1, 0.3, 1) 650ms both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes hero-grow {
+    from { transform: scaleY(0.08); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes hero-pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bar, .hero-dot { animation: none; }
+  }
+}
 
 /* Tailwind only scans files it can see; point it at our components. */
 @source "../components";

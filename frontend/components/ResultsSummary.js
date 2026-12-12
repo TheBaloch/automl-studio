@@ -3,6 +3,7 @@
 // Top of the results screen: the headline numbers, any warnings, and what the
 // automatic cleaning did (which columns were used or dropped, and why).
 
+import { BeakerIcon, Bars3Icon, ChartBarIcon, TrophyIcon, ViewColumnsIcon } from "@heroicons/react/24/outline";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Grid } from "@astryxdesign/core/Grid";
 import { List, ListItem } from "@astryxdesign/core/List";
@@ -22,12 +23,12 @@ export default function ResultsSummary({ results }) {
 
   return (
     <VStack gap={4}>
-      <Grid columns={{ minWidth: 170 }} gap={4}>
-        <StatCard label="Best model" value={results.best_model} />
-        <StatCard label={results.metric_name} value={best.score.toFixed(3)} />
-        <StatCard label="Task" value={taskLabel} />
-        <StatCard label="Rows used" value={results.rows_used.toLocaleString()} />
-        <StatCard label="Input columns" value={usedColumns.length} />
+      <Grid columns={{ minWidth: 200 }} gap={4}>
+        <StatCard icon={TrophyIcon} label="Best model" value={results.best_model} tone="highlight" />
+        <StatCard icon={ChartBarIcon} label={results.metric_name} value={best.score.toFixed(3)} tone="highlight" />
+        <StatCard icon={BeakerIcon} label="Task" value={taskLabel} />
+        <StatCard icon={Bars3Icon} label="Rows used" value={results.rows_used.toLocaleString()} />
+        <StatCard icon={ViewColumnsIcon} label="Input columns" value={usedColumns.length} />
       </Grid>
 
       {results.warnings.map((warning) => (

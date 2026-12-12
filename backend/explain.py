@@ -70,7 +70,8 @@ def build_explanation_prompt(summary):
         "relies on it, not that it causes the outcome. Importance numbers are drops in the "
         "score (e.g. 0.20), not percentages; compare them with each other rather than quoting them as %.\n"
         "4. Things to keep in mind: one to three practical cautions or next steps.\n\n"
-        "No code, no tables, no jargon without a short explanation."
+        "No code, no tables, no LaTeX or math notation (write R² as plain text), "
+        "no jargon without a short explanation."
     )
 
 

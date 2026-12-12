@@ -7,14 +7,16 @@
 // step component just receives what it needs and reports back with a callback.
 
 import { useState } from "react";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { Button } from "@astryxdesign/core/Button";
-import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
+import { Icon } from "@astryxdesign/core/Icon";
 import { Step, Stepper } from "@astryxdesign/core/Stepper";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 
 import AiExplanation from "@/components/AiExplanation";
+import AppHeader from "@/components/AppHeader";
 import DataOverview from "@/components/DataOverview";
 import Downloads from "@/components/Downloads";
 import FeatureImportanceChart from "@/components/FeatureImportanceChart";
@@ -71,13 +73,7 @@ export default function HomePage() {
 
   return (
     <VStack maxWidth={1120} width="100%" paddingInline={4} paddingBlock={6} gap={6} className="mx-auto">
-      <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
-        <VStack gap={1}>
-          <Heading level={1}>AutoML Studio</Heading>
-          <Text color="secondary">Upload data, pick what to predict, and get a trained model explained in plain English. No code.</Text>
-        </VStack>
-        {profile && <Button label="Start over" variant="ghost" onClick={handleStartOver} />}
-      </HStack>
+      <AppHeader onStartOver={profile ? handleStartOver : null} />
 
       <Stepper activeStep={step} onStepClick={handleStepClick} label="AutoML steps">
         {STEPS.map((item, index) => (
@@ -108,7 +104,13 @@ export default function HomePage() {
           <AiExplanation key={results.run_id} runId={results.run_id} />
           <ModelCheckChart results={results} />
           <HStack hAlign="end">
-            <Button label="Next: predict & download →" variant="primary" onClick={() => setStep(3)} />
+            <Button
+              label="Next: predict & download"
+              variant="primary"
+              size="lg"
+              endContent={<Icon icon={ArrowRightIcon} />}
+              onClick={() => setStep(3)}
+            />
           </HStack>
         </VStack>
       )}

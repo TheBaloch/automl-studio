@@ -7,6 +7,7 @@
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Text } from "@astryxdesign/core/Text";
+import { AXIS_TICK, BRAND, GRID_STROKE, TOOLTIP_PROPS } from "@/lib/chartTheme";
 import { VStack } from "@astryxdesign/core/VStack";
 
 export default function ColumnChart({ column }) {
@@ -29,17 +30,17 @@ export default function ColumnChart({ column }) {
     <VStack height={280} width="100%">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={column.chart} margin={{ top: 8, right: 16, bottom: tiltLabels ? 48 : 8, left: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-border)" />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={GRID_STROKE} />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 11, fill: "var(--color-text-secondary)" }}
+            tick={AXIS_TICK}
             interval={isNumber ? 3 : 0}
             angle={tiltLabels ? -30 : 0}
             textAnchor={tiltLabels ? "end" : "middle"}
           />
-          <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--color-text-secondary)" }} />
-          <Tooltip formatter={(value) => [value, "rows"]} />
-          <Bar dataKey="count" fill="var(--color-data-categorical-blue)" radius={[3, 3, 0, 0]} />
+          <YAxis allowDecimals={false} tick={AXIS_TICK} />
+          <Tooltip {...TOOLTIP_PROPS} formatter={(value) => [value, "rows"]} />
+          <Bar dataKey="count" fill={BRAND} radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </VStack>
