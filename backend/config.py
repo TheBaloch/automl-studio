@@ -57,7 +57,7 @@ TOP_CATEGORIES = 10
 # ---------- AI explanation (Gemini) ----------
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 # Google renames models often, so the name is configurable.
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_TIMEOUT_SECONDS = 30
 
 # ---------- Web ----------
